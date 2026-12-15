@@ -40,3 +40,6 @@ const rm=e.target.closest('[data-scroll]');if(rm){$$('.nav-link').forEach(x=>x.c
 $('#modalRoot').addEventListener('click',e=>{if(e.target.classList.contains('modal-backdrop'))$('#modalRoot').innerHTML=''});
 if('serviceWorker'in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(console.error));
 (async()=>{try{db=await openDB();await refresh();$('#connection').textContent=navigator.onLine?'● محفوظ محلياً':'● دون إنترنت';window.addEventListener('online',()=>$('#connection').textContent='● محفوظ محلياً');window.addEventListener('offline',()=>$('#connection').textContent='● دون إنترنت')}catch(e){console.error(e);toast('تعذر فتح مساحة التخزين')}})();
+
+// Entry screen: reveal the local photo and notes workspace after the welcome animation.
+document.addEventListener('DOMContentLoaded',()=>{const enter=document.getElementById('enterApp');const screen=document.getElementById('welcomeScreen');if(enter&&screen){enter.addEventListener('click',()=>{document.body.classList.remove('app-locked');screen.classList.add('leaving');setTimeout(()=>screen.remove(),600)})}});
