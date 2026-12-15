@@ -46,13 +46,18 @@ document.addEventListener('DOMContentLoaded',()=>{const enter=document.getElemen
 
 /* Visual theme, gallery lightbox and smooth interactions */
 (()=>{
-const body=document.body,themeBtn=document.getElementById('themeToggle');
-const saved=localStorage.getItem('fury-theme');
-const initial=saved||((matchMedia('(prefers-color-scheme: dark)').matches)?'dark':'light');
-body.dataset.theme=initial;
+const body=document.body,themeBtn=document.getElementById('themeToggle'),styleBtn=document.getElementById('styleToggle'),stylePanel=document.getElementById('stylePanel');
+const savedTheme=localStorage.getItem('fury-theme');
+const initialTheme=savedTheme||((matchMedia('(prefers-color-scheme: dark)').matches)?'dark':'light');
+const savedStyle=localStorage.getItem('fury-style');
+const initialStyle=savedStyle||'luxury';
 function setTheme(t){body.dataset.theme=t;localStorage.setItem('fury-theme',t);themeBtn.textContent=t==='dark'?'☀':'☾';themeBtn.setAttribute('aria-label',t==='dark'?'تفعيل الوضع الفاتح':'تفعيل الوضع الداكن')}
-setTheme(initial);
+function setStyle(s){body.dataset.style=s;localStorage.setItem('fury-style',s);document.querySelectorAll('[data-style-choice]').forEach(b=>b.classList.toggle('selected',b.dataset.styleChoice===s))}
+setTheme(initialTheme);setStyle(initialStyle);
 themeBtn?.addEventListener('click',()=>setTheme(body.dataset.theme==='dark'?'light':'dark'));
+styleBtn?.addEventListener('click',()=>{stylePanel.hidden=!stylePanel.hidden});
+stylePanel?.addEventListener('click',e=>{const b=e.target.closest('[data-style-choice]');if(b){setStyle(b.dataset.styleChoice);stylePanel.hidden=true}});
+document.addEventListener('click',e=>{if(stylePanel&&!stylePanel.hidden&&!stylePanel.contains(e.target)&&!styleBtn.contains(e.target))stylePanel.hidden=true});
 const lightbox=document.getElementById('lightbox'),lbImage=document.getElementById('lightboxImage');
 function closeLightbox(){lightbox.classList.remove('open');lightbox.setAttribute('aria-hidden','true');lbImage.src=''}
 document.addEventListener('click',e=>{
