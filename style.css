@@ -7,3 +7,5 @@
 .camera-row label:first-child{background:#244c3b;color:#fff;border-color:#244c3b}
 .camera-row input{display:none}
 @media(max-width:360px){.camera-row{grid-template-columns:1fr}}
+
+.photo-thumb{position:relative;width:76px;display:flex;flex-direction:column;gap:4px}.photo-thumb img{width:76px;height:76px;object-fit:cover;border-radius:10px}.photo-thumb .remove-photo{background:#f9e5e3;color:#a33d38;border-radius:8px;padding:5px 3px;font-size:10px;font-weight:800}.gallery-item .danger-outline{font-size:11px;padding:8px;margin-top:8px}
