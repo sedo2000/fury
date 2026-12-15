@@ -8,7 +8,7 @@
 </head>
 <body class="app-locked">
 <div id="welcomeScreen" class="welcome-screen"><div class="welcome-glow"></div><div class="welcome-content"><div class="welcome-logo"><img src="./icon.svg" alt="شعار فيوري"></div><p class="welcome-kicker">مساحتك الخاصة</p><h1 class="welcome-title">فيوري</h1><p class="welcome-subtitle">كل صورك وملاحظاتك… بمكان واحد</p><div class="welcome-card"><div class="welcome-card-icon">✦</div><h2>أهلاً بك من جديد</h2><p>احتفظ بلحظاتك، نظّم أفكارك، وارجع لها بأي وقت حتى بدون إنترنت.</p><button id="enterApp" class="welcome-enter">دخول إلى التطبيق <span>←</span></button><small class="welcome-footnote">خصوصيتك أولاً · بياناتك محفوظة على جهازك</small></div></div><span class="welcome-version">FURY · YOUR PRIVATE SPACE</span></div>
-<header class="topbar"><div class="brand"><div class="brand-mark">ف</div><div><strong>فيوري</strong><small>الصور والملاحظات</small></div></div><span id="connection" class="online">● محفوظ محلياً</span></header>
+<header class="topbar"><div class="brand"><div class="brand-mark">ف</div><div><strong>فيوري</strong><small>الصور والملاحظات</small></div></div><div class="top-actions"><span id="connection" class="online">● محفوظ محلياً</span><button id="themeToggle" class="theme-toggle" aria-label="تبديل المظهر" title="تبديل المظهر">☾</button></div></header>
 <main>
 <section class="hero"><p class="eyebrow">مساحتك الخاصة</p><h1>أهلاً بك في فيوري 👋</h1><p>التقط صورك، احتفظ بها، واكتب ملاحظاتك مع المرفقات.</p></section>
 <section class="section">
@@ -27,6 +27,6 @@
 </section>
 </main>
 <nav class="bottom-nav"><a href="#photos" class="nav-link active" data-scroll="photos">▧ الصور</a><a href="#notes" class="nav-link" data-scroll="notes">☷ الملاحظات</a></nav>
-<div id="modalRoot"></div><div id="toast" role="status"></div>
+<div id="modalRoot"></div><div id="lightbox" class="lightbox" aria-hidden="true"><button id="closeLightbox" aria-label="إغلاق">✕</button><img id="lightboxImage" alt="عرض الصورة"><div class="lightbox-caption">اضغط خارج الصورة للإغلاق</div></div><div id="toast" role="status"></div>
 <script src="./app.js"></script>
 </body></html>

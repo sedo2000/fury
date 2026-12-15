@@ -43,3 +43,23 @@ if('serviceWorker'in navigator)window.addEventListener('load',()=>navigator.serv
 
 // Entry screen: reveal the local photo and notes workspace after the welcome animation.
 document.addEventListener('DOMContentLoaded',()=>{const enter=document.getElementById('enterApp');const screen=document.getElementById('welcomeScreen');if(enter&&screen){enter.addEventListener('click',()=>{document.body.classList.remove('app-locked');screen.classList.add('leaving');setTimeout(()=>screen.remove(),600)})}});
+
+/* Visual theme, gallery lightbox and smooth interactions */
+(()=>{
+const body=document.body,themeBtn=document.getElementById('themeToggle');
+const saved=localStorage.getItem('fury-theme');
+const initial=saved||((matchMedia('(prefers-color-scheme: dark)').matches)?'dark':'light');
+body.dataset.theme=initial;
+function setTheme(t){body.dataset.theme=t;localStorage.setItem('fury-theme',t);themeBtn.textContent=t==='dark'?'☀':'☾';themeBtn.setAttribute('aria-label',t==='dark'?'تفعيل الوضع الفاتح':'تفعيل الوضع الداكن')}
+setTheme(initial);
+themeBtn?.addEventListener('click',()=>setTheme(body.dataset.theme==='dark'?'light':'dark'));
+const lightbox=document.getElementById('lightbox'),lbImage=document.getElementById('lightboxImage');
+function closeLightbox(){lightbox.classList.remove('open');lightbox.setAttribute('aria-hidden','true');lbImage.src=''}
+document.addEventListener('click',e=>{
+const img=e.target.closest('#photoGallery .photo-card img, #notesList .note-photos img');
+if(img){lbImage.src=img.src;lightbox.classList.add('open');lightbox.setAttribute('aria-hidden','false')}
+});
+document.getElementById('closeLightbox')?.addEventListener('click',closeLightbox);
+lightbox?.addEventListener('click',e=>{if(e.target===lightbox)closeLightbox()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeLightbox()});
+})();
