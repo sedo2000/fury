@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#17231f"><meta name="description" content="فيوري لحفظ الصور والملاحظات دون إنترنت">
-<link rel="manifest" href="./manifest.webmanifest"><link rel="icon" href="./icon.svg" type="image/svg+xml"><link rel="stylesheet" href="./style.css">
+<link rel="manifest" href="./manifest.webmanifest"><link rel="icon" href="./icon.svg" type="image/svg+xml"><link rel="stylesheet" href="./style.css?v=7">
 <title>فيوري — الصور والملاحظات</title>
 </head>
 <body class="app-locked">
 <div id="welcomeScreen" class="welcome-screen"><div class="welcome-glow"></div><div class="welcome-content"><div class="welcome-logo"><img src="./icon.svg" alt="شعار فيوري"></div><p class="welcome-kicker">مساحتك الخاصة</p><h1 class="welcome-title">فيوري</h1><p class="welcome-subtitle">كل صورك وملاحظاتك… بمكان واحد</p><div class="welcome-card"><div class="welcome-card-icon">✦</div><h2>أهلاً بك من جديد</h2><p>احتفظ بلحظاتك، نظّم أفكارك، وارجع لها بأي وقت حتى بدون إنترنت.</p><button id="enterApp" class="welcome-enter">دخول إلى التطبيق <span>←</span></button><small class="welcome-footnote">خصوصيتك أولاً · بياناتك محفوظة على جهازك</small></div></div><span class="welcome-version">FURY · YOUR PRIVATE SPACE</span></div>
-<header class="topbar"><div class="brand"><div class="brand-mark">ف</div><div><strong>فيوري</strong><small>الصور والملاحظات</small></div></div><div class="top-actions"><span id="connection" class="online">● محفوظ محلياً</span><button id="themeToggle" class="theme-toggle" aria-label="تبديل المظهر" title="تبديل المظهر">☾</button></div></header>
+<header class="topbar"><div class="brand"><div class="brand-mark">ف</div><div><strong>فيوري</strong><small>الصور والملاحظات</small></div></div><div class="top-actions"><span id="connection" class="online">● محفوظ محلياً</span><button id="styleToggle" class="theme-toggle style-toggle" aria-label="اختيار التصميم" title="اختيار التصميم">◈</button><button id="themeToggle" class="theme-toggle" aria-label="تبديل المظهر" title="تبديل الوضع">☾</button></div><div id="stylePanel" class="style-panel" hidden><div class="style-panel-title">اختر هوية فيوري</div><button type="button" data-style-choice="luxury"><span class="style-dot luxury-dot"></span><span><b>Dark Luxury</b><small>زمردي وذهبي</small></span></button><button type="button" data-style-choice="cream"><span class="style-dot cream-dot"></span><span><b>Minimal Cream</b><small>عاجي وهادئ</small></span></button><button type="button" data-style-choice="gallery"><span class="style-dot gallery-dot"></span><span><b>Modern Gallery</b><small>تركيز على الصور</small></span></button><button type="button" data-style-choice="glass"><span class="style-dot glass-dot"></span><span><b>Neo Glass</b><small>زجاجي وعصري</small></span></button></div></header>
 <main>
 <section class="hero"><p class="eyebrow">مساحتك الخاصة</p><h1>أهلاً بك في فيوري 👋</h1><p>التقط صورك، احتفظ بها، واكتب ملاحظاتك مع المرفقات.</p></section>
 <section class="section">
@@ -28,5 +28,5 @@
 </main>
 <nav class="bottom-nav"><a href="#photos" class="nav-link active" data-scroll="photos">▧ الصور</a><a href="#notes" class="nav-link" data-scroll="notes">☷ الملاحظات</a></nav>
 <div id="modalRoot"></div><div id="lightbox" class="lightbox" aria-hidden="true"><button id="closeLightbox" aria-label="إغلاق">✕</button><img id="lightboxImage" alt="عرض الصورة"><div class="lightbox-caption">اضغط خارج الصورة للإغلاق</div></div><div id="toast" role="status"></div>
-<script src="./app.js"></script>
+<script src="./app.js?v=7"></script>
 </body></html>
